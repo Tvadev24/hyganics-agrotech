@@ -26,6 +26,9 @@ export function Footer() {
               <Sprout className="w-4 h-4 text-brand-green" />
               <span>Prosperous Agriculture and Farmers</span>
             </div>
+            <div className="text-xs text-slate-300 font-semibold">
+              CIN: <span className="text-white">{COMPANY_INFO.cin}</span>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -108,10 +111,10 @@ export function Footer() {
         {/* Bottom Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>
-            © {new Date().getFullYear()} {COMPANY_INFO.name}. All rights
-            reserved.
+            © {new Date().getFullYear()} {COMPANY_INFO.name} (CIN:{" "}
+            {COMPANY_INFO.cin}). All rights reserved.
           </p>
-          <p>Crafted for Modern Indian & Global Agriculture</p>
+          <p>{COMPANY_INFO.website}</p>
         </div>
       </div>
     </footer>

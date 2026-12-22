@@ -35,13 +35,12 @@ export interface Product {
 export const COMPANY_INFO = {
   name: "Hyganics Agrotech Pvt Ltd",
   tagline: "Prosperous Agriculture and Farmers",
-  phone: "+91 98765 43210",
+  cin: "U73100HR2026PTC142021",
+  phone: "+91 8571029319",
   email: "info@hyganicsagrotech.com",
-  exportEmail: "exports@hyganicsagrotech.com",
+  website: "www.hyganicsagrotech.com",
   address:
-    "Corporate Park, Ring Road, Industrial Estate, Gujarat - 360005, India",
-  plantAddress:
-    "Plot No. 14-15, Agro Formulation Zone, GIDC Industrial Area, Gujarat, India",
+    "Vpo. Dagroli (JhoJhu), Teh. Badhra Distt. Charkhi Dadri, Haryana - 127310",
 };
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [

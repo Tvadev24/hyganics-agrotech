@@ -5,7 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   CheckCircle2,
-  Factory,
+  FileBadge2,
+  Globe,
   Mail,
   MapPin,
   Phone,
@@ -66,7 +67,7 @@ function ContactFormContent() {
           <FadeIn direction="right" className="lg:col-span-5 space-y-5">
             <div className="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-card space-y-5">
               <h2 className="font-display text-xl font-bold text-slate-900">
-                Corporate &amp; Plant Details
+                Corporate &amp; Registered Details
               </h2>
 
               <div className="space-y-4 text-sm">
@@ -76,7 +77,7 @@ function ContactFormContent() {
                   </div>
                   <div>
                     <div className="font-bold text-slate-900">
-                      Corporate Office
+                      Registered Address
                     </div>
                     <div className="text-slate-600 mt-0.5">
                       {COMPANY_INFO.address}
@@ -86,14 +87,12 @@ function ContactFormContent() {
 
                 <div className="flex items-start gap-3.5">
                   <div className="w-10 h-10 rounded-xl bg-brand-green-light flex items-center justify-center shrink-0">
-                    <Factory className="w-5 h-5 text-brand-green" />
+                    <FileBadge2 className="w-5 h-5 text-brand-green" />
                   </div>
                   <div>
-                    <div className="font-bold text-slate-900">
-                      Manufacturing Unit
-                    </div>
-                    <div className="text-slate-600 mt-0.5">
-                      {COMPANY_INFO.plantAddress}
+                    <div className="font-bold text-slate-900">CIN Number</div>
+                    <div className="text-slate-700 font-semibold mt-0.5">
+                      {COMPANY_INFO.cin}
                     </div>
                   </div>
                 </div>
@@ -121,10 +120,23 @@ function ContactFormContent() {
                   </div>
                   <div>
                     <div className="font-bold text-slate-900">Email</div>
-                    <div className="text-slate-600 mt-0.5">
+                    <a
+                      href={`mailto:${COMPANY_INFO.email}`}
+                      className="text-slate-600 hover:text-brand-blue mt-0.5 block"
+                    >
                       {COMPANY_INFO.email}
-                      <br />
-                      {COMPANY_INFO.exportEmail}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-brand-green-light flex items-center justify-center shrink-0">
+                    <Globe className="w-5 h-5 text-brand-green" />
+                  </div>
+                  <div>
+                    <div className="font-bold text-slate-900">Website</div>
+                    <div className="text-slate-600 mt-0.5">
+                      {COMPANY_INFO.website}
                     </div>
                   </div>
                 </div>

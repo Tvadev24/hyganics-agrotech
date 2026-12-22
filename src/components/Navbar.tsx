@@ -63,7 +63,9 @@ export function Navbar() {
             </a>
           </div>
           <div className="flex items-center gap-2 text-white/80">
-            <span>Prosperous Agriculture and Farmers</span>
+            <span className="text-brand-gold font-semibold">
+              CIN: {COMPANY_INFO.cin}
+            </span>
           </div>
         </div>
       </div>
