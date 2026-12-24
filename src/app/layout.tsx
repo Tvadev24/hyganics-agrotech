@@ -21,6 +21,9 @@ export const metadata: Metadata = {
     default: "Hyganics Agrotech Pvt Ltd | Prosperous Agriculture and Farmers",
     template: "%s | Hyganics Agrotech Pvt Ltd",
   },
+  icons: {
+    icon: "/images/logo.png",
+  },
   description:
     "Leading manufacturer and supplier of Herbicides, Fungicides, Insecticides, Biologicals, Plant Growth Regulators, and Bio-Stimulants for sustainable crop protection and higher yields.",
   keywords: [

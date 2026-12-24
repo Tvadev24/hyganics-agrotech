@@ -23,6 +23,8 @@ const IMAGE_MAP: Record<string, string> = {
     "C:\\Users\\UPL\\.gemini\\antigravity\\brain\\859b59bc-2448-43f7-b20c-9a6eed5ec537\\agronomist_farmer_handshake_field_1797879698804.jpg",
   "logo.png":
     "C:\\Users\\UPL\\.gemini\\antigravity\\brain\\859b59bc-2448-43f7-b20c-9a6eed5ec537\\.user_uploaded\\media_1797874701677_487239fc.png",
+  "cta-3d.jpg":
+    "C:\\Users\\UPL\\.gemini\\antigravity\\brain\\859b59bc-2448-43f7-b20c-9a6eed5ec537\\agritech_dealership_banner_1797965290167.jpg",
 };
 
 function syncAllImagesToPublic() {

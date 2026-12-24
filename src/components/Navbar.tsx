@@ -44,7 +44,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full">
       {/* Top Corporate Utility Bar (agriscienceco.in style) */}
-      <div className="bg-brand-blue-dark text-white/90 text-xs py-2 border-b border-white/10 hidden md:block">
+      <div className="relative z-20 bg-brand-blue-dark text-white/90 text-xs py-2 border-b border-white/10 hidden md:block">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <div className="flex items-center gap-6">
             <a
@@ -72,15 +72,15 @@ export function Navbar() {
 
       {/* Main Navigation Bar */}
       <div
-        className={`transition-all duration-300 ${
+        className={`relative z-10 transition-all duration-300 bg-white ${
           scrolled
-            ? "bg-white/95 backdrop-blur-md shadow-soft border-b border-slate-200/80"
-            : "bg-white border-b border-slate-100"
+            ? "shadow-soft border-b border-slate-200/80"
+            : "border-b border-slate-100"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
-            <Link href="/" className="focus:outline-none">
+          <div className="flex items-center justify-between h-20 sm:h-24">
+            <Link href="/" className="focus:outline-none flex items-center">
               <BrandLogo variant="light" />
             </Link>
 

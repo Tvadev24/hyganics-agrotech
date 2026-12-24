@@ -10,6 +10,7 @@ copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5e
 copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\orchard_pgr_blossoms_fruit_1797878219639.jpg" "public\images\cat-pgr.jpg"
 copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\agronomist_farmer_handshake_field_1797879698804.jpg" "public\images\contact-support.jpg"
 copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\.user_uploaded\media_1797874701677_487239fc.png" "public\images\logo.png"
+copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\agritech_dealership_banner_1797965290167.jpg" "public\images\cta-3d.jpg"
 echo.
 echo All 4 images copied to public\images\ successfully!
 pause

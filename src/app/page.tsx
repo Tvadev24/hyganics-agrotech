@@ -527,8 +527,26 @@ export default function HomePage() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
-            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-brand-blue via-brand-blue-dark to-brand-green-dark p-8 sm:p-14 text-white shadow-card-hover">
-              <div className="max-w-2xl space-y-5 relative z-10">
+            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-brand-blue via-brand-blue-dark to-brand-green-dark p-8 sm:p-12 lg:p-14 text-white shadow-card-hover">
+              {/* Seamlessly blended 3D illustration on right (fixed) */}
+              <div
+                className="hidden lg:block absolute right-0 top-0 bottom-0 w-[56%] pointer-events-none select-none"
+                style={{
+                  maskImage:
+                    "radial-gradient(ellipse 85% 90% at 62% 50%, black 42%, transparent 92%)",
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse 85% 90% at 62% 50%, black 42%, transparent 92%)",
+                }}
+              >
+                <img
+                  src="/images/cta-3d.jpg"
+                  alt="3D Agrochemical Supply & Dealership Network"
+                  className="w-full h-full object-cover object-center opacity-95"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-brand-blue-dark/80 via-transparent to-brand-green-dark/25" />
+              </div>
+
+              <div className="max-w-xl space-y-5 relative z-10">
                 <h2 className="font-display text-3xl sm:text-4xl font-extrabold leading-tight">
                   Partner with Hyganics Agrotech for Dealership &amp; Bulk
                   Supply
@@ -552,6 +570,23 @@ export default function HomePage() {
                     <span>Download / Browse Catalog</span>
                   </Link>
                 </div>
+              </div>
+
+              {/* Mobile blended view */}
+              <div
+                className="lg:hidden mt-6 -mx-4 -mb-4 h-52 relative pointer-events-none select-none"
+                style={{
+                  maskImage:
+                    "radial-gradient(ellipse 85% 85% at 50% 50%, black 45%, transparent 95%)",
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse 85% 85% at 50% 50%, black 45%, transparent 95%)",
+                }}
+              >
+                <img
+                  src="/images/cta-3d.jpg"
+                  alt="3D Agrochemical Supply & Dealership Network"
+                  className="w-full h-full object-cover object-center"
+                />
               </div>
             </div>
           </FadeIn>
