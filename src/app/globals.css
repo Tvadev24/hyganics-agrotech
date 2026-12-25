@@ -3,6 +3,25 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* Sticky header height: main nav h-20 + 1px border (utility bar hidden < md) */
+    --header-h: 81px;
+  }
+
+  @media (min-width: 640px) {
+    :root {
+      /* main nav grows to h-24 */
+      --header-h: 97px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      /* utility bar (33px) + main nav h-24 + 1px border */
+      --header-h: 130px;
+    }
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -17,6 +36,12 @@
     background-image: linear-gradient(to right, rgba(14, 75, 158, 0.04) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(14, 75, 158, 0.04) 1px, transparent 1px);
     background-size: 36px 36px;
+  }
+
+  /* Hero fills exactly the viewport left below the sticky header */
+  .min-h-hero {
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
   }
 
   .text-gradient-brand {

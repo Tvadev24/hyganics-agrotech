@@ -71,7 +71,7 @@ export default function HomePage() {
   return (
     <div className="overflow-x-hidden">
       {/* HERO SECTION */}
-      <section className="relative min-h-[86vh] flex items-center bg-brand-blue-dark text-white overflow-hidden">
+      <section className="relative min-h-hero flex items-center bg-brand-blue-dark text-white overflow-hidden">
         {/* Animated Background Slider + Brand Gradient Overlay */}
         <AnimatePresence mode="sync">
           <motion.div
@@ -103,9 +103,9 @@ export default function HomePage() {
           className="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-brand-gold/25 blur-3xl pointer-events-none"
         />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10 w-full">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7 space-y-7">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-8 relative z-10 w-full">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-5 lg:space-y-[2.2vh] xl:space-y-6">
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -120,7 +120,7 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight [text-shadow:0_2px_14px_rgba(3,19,46,0.55)]"
+                className="font-display text-4xl sm:text-5xl lg:text-[clamp(2.25rem,6.2vh,3.75rem)] font-extrabold leading-[1.1] tracking-tight [text-shadow:0_2px_14px_rgba(3,19,46,0.55)]"
               >
                 Science-Driven{" "}
                 <span className="text-brand-gold">Crop Protection</span> &amp;{" "}
@@ -131,7 +131,7 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-slate-100 text-base sm:text-lg max-w-2xl leading-relaxed [text-shadow:0_1px_10px_rgba(3,19,46,0.5)]"
+                className="text-slate-100 text-base lg:text-[clamp(0.95rem,2.1vh,1.125rem)] max-w-2xl leading-relaxed [text-shadow:0_1px_10px_rgba(3,19,46,0.5)]"
               >
                 Hyganics Agrotech Pvt Ltd manufactures high-efficacy Herbicides,
                 Fungicides, Insecticides, Biologicals, Plant Growth Regulators,
@@ -143,25 +143,25 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="flex flex-wrap items-center gap-4 pt-2"
+                className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1"
               >
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-brand-green to-emerald-600 hover:from-emerald-500 hover:to-brand-green text-white font-semibold shadow-lg shadow-brand-green/25 transition-all"
+                  className="inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 lg:py-3.5 rounded-xl bg-gradient-to-r from-brand-green to-emerald-600 hover:from-emerald-500 hover:to-brand-green text-white font-semibold shadow-lg shadow-brand-green/25 transition-all"
                 >
                   <span>Explore Product Range</span>
                   <ArrowRight className="w-5 h-5" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold transition-all"
+                  className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 lg:py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold transition-all"
                 >
                   <span>Become a Distributor</span>
                 </Link>
               </motion.div>
 
               {/* Slider Indicator Dots */}
-              <div className="flex items-center gap-2.5 pt-4">
+              <div className="flex items-center gap-2.5 pt-2">
                 {HERO_SLIDES.map((slide, idx) => (
                   <button
                     key={slide.image}
@@ -186,7 +186,7 @@ export default function HomePage() {
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 0.25 }}
-              className="lg:col-span-5 hidden lg:grid grid-cols-2 gap-4"
+              className="lg:col-span-5 hidden lg:grid grid-cols-2 gap-3 xl:gap-4"
             >
               {[
                 {
@@ -218,12 +218,12 @@ export default function HomePage() {
                   key={card.title}
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.25 }}
-                  className={`p-5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 space-y-2.5 ${
-                    idx % 2 === 1 ? "mt-6" : ""
+                  className={`p-4 xl:p-5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 space-y-2 xl:space-y-2.5 ${
+                    idx % 2 === 1 ? "mt-4 xl:mt-6" : ""
                   }`}
                 >
-                  <card.icon className={`w-8 h-8 ${card.color}`} />
-                  <h3 className="font-display font-bold text-base text-white">
+                  <card.icon className={`w-7 h-7 xl:w-8 xl:h-8 ${card.color}`} />
+                  <h3 className="font-display font-bold text-sm xl:text-base text-white">
                     {card.title}
                   </h3>
                   <p className="text-xs text-slate-300 leading-relaxed">
