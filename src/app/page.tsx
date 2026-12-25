@@ -86,16 +86,19 @@ export default function HomePage() {
             }}
           />
         </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-blue-dark/95 via-brand-blue-dark/80 to-brand-green-dark/55 z-[1]" />
+        {/* Lighter brand tint so the field photo stays visible */}
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-blue-dark/80 via-brand-blue-dark/50 to-brand-green-dark/20 z-[1]" />
+        {/* Soft vertical shade only where text sits, for readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-blue-dark/35 via-transparent to-brand-blue-dark/40 z-[1]" />
 
         {/* Subtle animated orbs */}
         <motion.div
-          animate={{ scale: [1, 1.12, 1], opacity: [0.2, 0.32, 0.2] }}
+          animate={{ scale: [1, 1.12, 1], opacity: [0.12, 0.2, 0.12] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
           className="absolute -top-20 right-1/4 w-96 h-96 rounded-full bg-brand-green/30 blur-3xl pointer-events-none"
         />
         <motion.div
-          animate={{ scale: [1, 1.15, 1], opacity: [0.15, 0.25, 0.15] }}
+          animate={{ scale: [1, 1.15, 1], opacity: [0.1, 0.16, 0.1] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
           className="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-brand-gold/25 blur-3xl pointer-events-none"
         />
@@ -117,7 +120,7 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight"
+                className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight [text-shadow:0_2px_14px_rgba(3,19,46,0.55)]"
               >
                 Science-Driven{" "}
                 <span className="text-brand-gold">Crop Protection</span> &amp;{" "}
@@ -128,7 +131,7 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed"
+                className="text-slate-100 text-base sm:text-lg max-w-2xl leading-relaxed [text-shadow:0_1px_10px_rgba(3,19,46,0.5)]"
               >
                 Hyganics Agrotech Pvt Ltd manufactures high-efficacy Herbicides,
                 Fungicides, Insecticides, Biologicals, Plant Growth Regulators,
