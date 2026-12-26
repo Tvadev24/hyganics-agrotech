@@ -23,7 +23,7 @@ export default function AboutPage() {
           className="absolute inset-0 bg-cover bg-center scale-105"
           style={{ backgroundImage: `url('/images/hero-farm.jpg')` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-blue-dark/95 via-brand-blue/80 to-brand-green-dark/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-blue-dark/75 via-brand-blue-dark/45 to-brand-green-dark/25" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <FadeIn className="max-w-3xl space-y-4">
             <span className="inline-block px-3.5 py-1 rounded-full bg-white/10 text-brand-gold text-xs font-bold uppercase tracking-wider">

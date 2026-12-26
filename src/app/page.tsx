@@ -60,12 +60,12 @@ export default function HomePage() {
   }, []);
 
   const featuredProducts = [
-    PRODUCTS.find((p) => p.id === "hy-pendi-30")!,
-    PRODUCTS.find((p) => p.id === "hy-azoxy-tebu")!,
-    PRODUCTS.find((p) => p.id === "hy-chloran-18")!,
-    PRODUCTS.find((p) => p.id === "hy-tricho-bio")!,
-    PRODUCTS.find((p) => p.id === "hy-gibber-001")!,
-    PRODUCTS.find((p) => p.id === "hy-humic-98")!,
+    PRODUCTS.find((p) => p.id === "checks")!,
+    PRODUCTS.find((p) => p.id === "cropcore")!,
+    PRODUCTS.find((p) => p.id === "profogen")!,
+    PRODUCTS.find((p) => p.id === "solvana-rrhiza")!,
+    PRODUCTS.find((p) => p.id === "kernova")!,
+    PRODUCTS.find((p) => p.id === "humivora")!,
   ];
 
   return (
@@ -397,7 +397,7 @@ export default function HomePage() {
       </section>
 
       {/* FEATURED FORMULATIONS */}
-      <section className="py-20 sm:py-24 bg-white">
+      <section className="relative z-10 py-20 sm:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <FadeIn className="space-y-2">
@@ -473,8 +473,27 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* FIXED PARALLAX HARVEST SHOWCASE */}
+      <section
+        className="relative h-[380px] sm:h-[460px] bg-cover bg-center md:bg-fixed flex items-center justify-center overflow-hidden"
+        style={{
+          backgroundImage: `url('/images/parallax-harvest.jpg')`,
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-blue-dark/40 via-brand-blue-dark/25 to-brand-blue-dark/55" />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center text-white space-y-3">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-blue-dark/60 backdrop-blur-md border border-white/25 text-xs font-bold uppercase tracking-wider text-brand-gold">
+            <Sprout className="w-4 h-4 text-brand-green" />
+            <span>Healthy Soil • Stronger Harvests</span>
+          </span>
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold drop-shadow-md">
+            Growing Prosperity Across Every Acre
+          </h2>
+        </div>
+      </section>
+
       {/* WHY CHOOSE US */}
-      <section className="py-20 bg-brand-blue-dark text-white">
+      <section className="relative z-10 py-20 bg-brand-blue-dark text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center max-w-2xl mx-auto space-y-3 mb-14">
             <span className="inline-block px-3.5 py-1 rounded-full bg-white/10 text-brand-gold text-xs font-bold uppercase tracking-wider">

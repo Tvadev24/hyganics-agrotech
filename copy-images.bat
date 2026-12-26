@@ -11,6 +11,15 @@ copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5e
 copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\agronomist_farmer_handshake_field_1797879698804.jpg" "public\images\contact-support.jpg"
 copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\.user_uploaded\media_1797874701677_487239fc.png" "public\images\logo.png"
 copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\agritech_dealership_banner_1797965290167.jpg" "public\images\cta-3d.jpg"
+copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\agrochemical_herbicide_bottle_1798309826709.jpg" "public\images\pack-herbicide.jpg"
+copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\fungicide_pouch_1kg_1798309831227.jpg" "public\images\pack-fungicide.jpg"
+copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\mycorrhiza_bio_stimulant_pouch_v2_1798309847500.jpg" "public\images\pack-biostimulant.jpg"
+copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\hyganic_insecticide_bottle_1798309890892.jpg" "public\images\pack-insecticide.jpg"
+copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\golden_amber_ec_flasks_1798310981608.jpg" "public\images\mfg-ec.jpg"
+copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\wdg_granules_petri_dish_1798310984563.jpg" "public\images\mfg-wdg.jpg"
+copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\wettable_powder_lab_bowl_1798310982279.jpg" "public\images\mfg-wp.jpg"
+copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\milky_white_suspension_concentrate_beaker_1798311026916.jpg" "public\images\mfg-sc.jpg"
+copy /Y "C:\Users\UPL\.gemini\antigravity\brain\859b59bc-2448-43f7-b20c-9a6eed5ec537\sustainable_agriculture_sunrise_hero_1798311899354.jpg" "public\images\parallax-harvest.jpg"
 echo.
 echo All 4 images copied to public\images\ successfully!
 pause

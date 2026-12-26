@@ -4,14 +4,7 @@ import React, { Suspense, useMemo, useState, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Package,
-  Search,
-  Sprout,
-  Droplets,
-} from "lucide-react";
+import { ArrowRight, Search, Sprout } from "lucide-react";
 import { FadeIn } from "@/components/MotionPrimitives";
 import {
   PRODUCT_CATEGORIES,
@@ -76,7 +69,7 @@ function ProductsCatalogContent() {
             }')`,
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-blue-dark/95 via-brand-blue/80 to-brand-green-dark/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-blue-dark/75 via-brand-blue-dark/45 to-brand-green-dark/25" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <FadeIn className="max-w-3xl space-y-4">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-brand-gold text-xs font-bold uppercase tracking-wider">
@@ -98,7 +91,7 @@ function ProductsCatalogContent() {
       </section>
 
       {/* Filter & Search Bar */}
-      <section className="sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+      <section className="sticky top-20 sm:top-24 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             {/* Category Pills */}
@@ -145,8 +138,8 @@ function ProductsCatalogContent() {
         </div>
       </section>
 
-      {/* Product Grid */}
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Catalog-Sheet Style Horizontal Product Cards */}
+      <section className="py-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {filteredProducts.length === 0 ? (
           <div className="text-center py-20 bg-white rounded-3xl border border-slate-200">
             <p className="font-display text-xl font-bold text-slate-800">
@@ -167,93 +160,117 @@ function ProductsCatalogContent() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div className="space-y-6">
             <AnimatePresence mode="popLayout">
-              {filteredProducts.map((product) => (
-                <motion.div
-                  layout
-                  key={product.id}
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.25 }}
-                  className="bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-card-hover p-6 flex flex-col justify-between space-y-5 transition-shadow"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-brand-green-light text-brand-green-dark">
-                        {product.categoryName}
-                      </span>
-                      <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
-                        {product.formulation}
-                      </span>
-                    </div>
-
-                    <div>
-                      <h2 className="font-display text-xl font-extrabold text-slate-900">
-                        {product.name}
-                      </h2>
-                      <p className="text-xs font-bold text-brand-blue mt-0.5">
-                        {product.technicalName}
-                      </p>
-                    </div>
-
-                    <p className="text-sm text-slate-600 leading-relaxed">
-                      {product.description}
-                    </p>
-
-                    <div className="space-y-2 pt-1">
-                      {product.highlights.map((h) => (
-                        <div key={h} className="flex items-start gap-2 text-xs text-slate-700">
-                          <CheckCircle2 className="w-4 h-4 text-brand-green shrink-0 mt-0.5" />
-                          <span>{h}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-slate-100 space-y-3">
-                    <div className="grid grid-cols-2 gap-2 text-xs">
-                      <div className="bg-slate-50 p-2.5 rounded-xl">
-                        <div className="text-slate-400 font-medium flex items-center gap-1">
-                          <Droplets className="w-3.5 h-3.5 text-brand-blue" />
-                          <span>Dosage</span>
-                        </div>
-                        <div className="font-bold text-slate-800 mt-0.5">
-                          {product.dosage}
-                        </div>
-                      </div>
-                      <div className="bg-slate-50 p-2.5 rounded-xl">
-                        <div className="text-slate-400 font-medium flex items-center gap-1">
-                          <Package className="w-3.5 h-3.5 text-brand-gold" />
-                          <span>Pack Sizes</span>
-                        </div>
-                        <div className="font-bold text-slate-800 mt-0.5 truncate">
-                          {product.packSizes.join(", ")}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between pt-1">
-                      <div className="text-xs text-slate-500 truncate max-w-[60%]">
-                        Crops:{" "}
-                        <span className="font-semibold text-slate-700">
-                          {product.targetCrops.join(", ")}
+              {filteredProducts.map((product, idx) => {
+                const serial = String(idx + 1).padStart(2, "0");
+                return (
+                  <motion.article
+                    layout
+                    key={product.id}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    transition={{ duration: 0.25 }}
+                    className="bg-white rounded-2xl border border-slate-200 shadow-card hover:shadow-card-hover overflow-hidden transition-shadow"
+                  >
+                    <div className="flex flex-col md:flex-row">
+                      {/* Left Side: Product Pack Image */}
+                      <div className="md:w-64 lg:w-72 shrink-0 bg-gradient-to-br from-[#EAF6EE] via-[#F5FBF7] to-white p-6 flex flex-col items-center justify-center relative border-b md:border-b-0 md:border-r border-slate-100">
+                        <span className="self-start mb-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-blue-light text-brand-blue">
+                          {product.categoryName}
                         </span>
+                        <div className="h-48 sm:h-56 w-full flex items-center justify-center">
+                          <img
+                            src={product.packImage}
+                            alt={product.name}
+                            className="max-h-full max-w-full object-contain mix-blend-multiply"
+                          />
+                        </div>
                       </div>
-                      <Link
-                        href={`/contact?product=${encodeURIComponent(
-                          product.name
-                        )}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-blue hover:bg-brand-green text-white text-xs font-bold transition-colors"
-                      >
-                        <span>Inquire</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
+
+                      {/* Right Side: Spec Sheet Layout */}
+                      <div className="flex-1 p-4 sm:p-6 flex flex-col justify-between space-y-4">
+                        <div className="space-y-0">
+                          {/* Top Title Bar + Number Badge */}
+                          <div className="flex items-stretch justify-between bg-gradient-to-r from-[#A3D93B] via-[#67BD45] to-brand-green rounded-t-lg overflow-hidden">
+                            <div className="px-4 py-2.5 flex items-center">
+                              <h2 className="font-display text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-brand-blue-dark">
+                                {product.name}
+                              </h2>
+                            </div>
+                            <div className="bg-brand-green-dark text-white px-4 sm:px-5 flex items-center justify-center font-display text-lg font-extrabold rounded-bl-2xl">
+                              {serial}
+                            </div>
+                          </div>
+
+                          {/* Technical Name Sub-bar */}
+                          <div className="bg-brand-blue-dark text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-xs sm:text-sm font-bold uppercase tracking-wide">
+                              {product.technicalName}
+                            </span>
+                            <span className="text-[11px] font-semibold bg-white/15 px-2 py-0.5 rounded text-brand-gold">
+                              {product.formulation}
+                            </span>
+                          </div>
+
+                          {/* Structured 3-Row Spec Table */}
+                          <div className="border border-brand-green/40 border-t-0 divide-y divide-brand-green/30 text-xs sm:text-sm">
+                            <div className="grid grid-cols-12">
+                              <div className="col-span-4 sm:col-span-3 p-3 font-bold uppercase text-slate-900 bg-slate-50/70 border-r border-brand-green/30 flex items-start justify-between">
+                                <span>Target Pest / Use</span>
+                                <span className="hidden sm:inline">:</span>
+                              </div>
+                              <div className="col-span-8 sm:col-span-9 p-3 text-slate-700 leading-relaxed space-y-1">
+                                <p>{product.targetPestsOrUses}</p>
+                                <p className="text-xs text-slate-500">
+                                  <span className="font-semibold text-brand-blue">
+                                    Crops:
+                                  </span>{" "}
+                                  {product.targetCrops.join(", ")}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="grid grid-cols-12">
+                              <div className="col-span-4 sm:col-span-3 p-3 font-bold uppercase text-slate-900 bg-slate-50/70 border-r border-brand-green/30 flex items-center justify-between">
+                                <span>Dose</span>
+                                <span className="hidden sm:inline">:</span>
+                              </div>
+                              <div className="col-span-8 sm:col-span-9 p-3 font-semibold text-slate-800">
+                                {product.dosage}
+                              </div>
+                            </div>
+
+                            <div className="grid grid-cols-12">
+                              <div className="col-span-4 sm:col-span-3 p-3 font-bold uppercase text-slate-900 bg-slate-50/70 border-r border-brand-green/30 flex items-center justify-between">
+                                <span>Packing</span>
+                                <span className="hidden sm:inline">:</span>
+                              </div>
+                              <div className="col-span-8 sm:col-span-9 p-3 font-semibold text-slate-800">
+                                {product.packSizes.join("  |  ")}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Bottom Action */}
+                        <div className="flex items-center justify-end">
+                          <Link
+                            href={`/contact?product=${encodeURIComponent(
+                              product.name
+                            )}`}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-green text-white text-xs sm:text-sm font-bold transition-colors"
+                          >
+                            <span>Request Quote / Dealership</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </Link>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </motion.div>
-              ))}
+                  </motion.article>
+                );
+              })}
             </AnimatePresence>
           </div>
         )}

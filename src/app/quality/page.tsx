@@ -17,31 +17,37 @@ export default function QualityPage() {
     {
       code: "SC",
       name: "Suspension Concentrates",
+      image: "/images/mfg-sc.jpg",
       desc: "Fine-milled water-based suspensions offering superior rainfastness and zero solvent phytotoxicity.",
     },
     {
       code: "EC",
       name: "Emulsifiable Concentrates",
+      image: "/images/mfg-ec.jpg",
       desc: "Crystal-clear emulsifiable formulations engineered for rapid dispersion in hard and soft water.",
     },
     {
       code: "SL",
       name: "Soluble Liquids",
+      image: "/images/crop-protection.jpg",
       desc: "Homogeneous water-soluble concentrates for effortless tank mixing and uniform spray coverage.",
     },
     {
       code: "WDG / SG",
       name: "Water Dispersible & Soluble Granules",
+      image: "/images/mfg-wdg.jpg",
       desc: "Dust-free, free-flowing granules with instant disintegration and zero nozzle clogging.",
     },
     {
       code: "WP",
       name: "Wettable Powders",
+      image: "/images/mfg-wp.jpg",
       desc: "Micronized powder formulations with high suspensibility for foliar and seed-treatment applications.",
     },
     {
       code: "BIO",
       name: "Biologicals & Liquid Bio-Stimulants",
+      image: "/images/cat-biologicals.jpg",
       desc: "High-CFU microbial cultures and cold-extracted marine & humic concentrates with extended shelf stability.",
     },
   ];
@@ -54,7 +60,7 @@ export default function QualityPage() {
           className="absolute inset-0 bg-cover bg-center scale-105"
           style={{ backgroundImage: `url('/images/about-lab.jpg')` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-blue-dark/95 via-brand-blue/80 to-brand-green-dark/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-blue-dark/75 via-brand-blue-dark/45 to-brand-green-dark/25" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <FadeIn className="max-w-3xl space-y-4">
             <span className="inline-block px-3.5 py-1 rounded-full bg-white/10 text-brand-gold text-xs font-bold uppercase tracking-wider">
@@ -146,17 +152,27 @@ export default function QualityPage() {
           <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {formulations.map((item) => (
               <StaggerItem key={item.code}>
-                <div className="h-full p-6 rounded-2xl bg-white border border-slate-200/80 shadow-card space-y-3">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-brand-blue text-white font-display font-bold text-xs">
-                    <FlaskConical className="w-3.5 h-3.5 text-brand-gold" />
-                    <span>{item.code}</span>
+                <div className="h-full rounded-2xl bg-white border border-slate-200/80 shadow-card hover:shadow-card-hover overflow-hidden flex flex-col transition-shadow group">
+                  <div className="relative h-44 overflow-hidden bg-slate-100">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent" />
+                    <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-brand-blue text-white font-display font-bold text-xs shadow-sm">
+                      <FlaskConical className="w-3.5 h-3.5 text-brand-gold" />
+                      <span>{item.code}</span>
+                    </div>
                   </div>
-                  <h3 className="font-display text-lg font-bold text-slate-900">
-                    {item.name}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {item.desc}
-                  </p>
+                  <div className="p-6 space-y-2.5 flex-1">
+                    <h3 className="font-display text-lg font-bold text-slate-900">
+                      {item.name}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
                 </div>
               </StaggerItem>
             ))}
